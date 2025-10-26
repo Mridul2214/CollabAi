@@ -55,7 +55,7 @@ export const createRoom = async (req, res) => {
     // Generate a random 6-digit room code
     const roomId = Math.floor(100000 + Math.random() * 900000).toString();
 
-    const board = new Whiteboard({ boardId: roomId });
+    const board = new Whiteboard({ boardId: roomId, user: req.user._id });
     await board.save();
 
     // Track whiteboard creation - ADDED THIS
@@ -98,7 +98,10 @@ export const saveStrokes = async (req, res) => {
 
     const board = await Whiteboard.findOneAndUpdate(
       { boardId },
-      { $set: { strokes } },
+      {
+        $set: { strokes },
+        $setOnInsert: { user: req.user._id }
+      },
       { new: true, upsert: true }
     );
 

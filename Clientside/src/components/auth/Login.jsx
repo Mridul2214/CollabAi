@@ -17,7 +17,7 @@ const handleSubmit = async (e) => {
 
   try {
     const res = await axios.post(
-      "http://localhost:3000/api/auth/login",
+      "/api/auth/login",
       formData
     );
 

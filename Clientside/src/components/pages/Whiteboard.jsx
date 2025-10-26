@@ -30,7 +30,7 @@ export default function Whiteboard() {
 
   // ---------- INIT SOCKET ----------
   useEffect(() => {
-    const s = io("http://localhost:3000");
+    const s = io("http://localhost:3001");
     setSocket(s);
     return () => s.disconnect();
   }, []);

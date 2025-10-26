@@ -3,6 +3,11 @@ import mongoose from "mongoose";
 
 const WhiteboardSchema = new mongoose.Schema({
   boardId: { type: String, required: true, unique: true },
+  user: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    required: true
+  },
   strokes: { type: Array, default: [] }, // each stroke: {x,y,color,size,path[]}
   createdAt: { type: Date, default: Date.now }
 });

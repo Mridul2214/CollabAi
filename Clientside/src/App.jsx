@@ -1,5 +1,5 @@
 import React from 'react'
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useNavigate, useLocation } from "react-router-dom";
 import Home from './components/Home';
 import Login from './components/auth/Login';
 import Register from './components/auth/Register';
@@ -15,10 +15,35 @@ import { ThemeProvider } from './components/theme/Themecontext';   // ✅ use Th
 import ChatPage from './components/pages/Chatpage';
 import AnalyticsDashboard from './components/pages/Analyticsdashboard';
 
+const FloatingAIChat = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // Don't show on login, register, or aichat pages
+  if (["/login", "/register", "/aichat"].includes(location.pathname)) {
+    return null;
+  }
+
+  // return (
+  //   <button
+  //     className="floating-ai-chat-btn"
+  //     onClick={() => navigate('/aichat')}
+  //     aria-label="Open AI Chat"
+  //     title="Open AI Chat"
+  //   >
+  //     💬 AI
+  //   </button>
+  // );
+
+  // Fallback when button is disabled
+  return null;
+};
+
 const App = () => {
   return (
     <ThemeProvider>
       <Router>
+        <FloatingAIChat />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />

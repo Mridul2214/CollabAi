@@ -32,7 +32,7 @@ const sendMessage = async () => {
   setInput("");
 
   try {
-    const response = await fetch("http://localhost:3000/api/ai", {
+    const response = await fetch("/api/ai", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -53,7 +53,7 @@ const sendMessage = async () => {
     // ✅ FIXED Analytics Tracking - match backend ("ai_chat")
     const token = localStorage.getItem("token");
     await axios.post(
-      "http://localhost:3000/api/analytics",
+      "/api/analytics",
       {
         type: "ai_chat", // <-- FIXED
         meta: { message: input },
@@ -125,7 +125,7 @@ const sendMessage = async () => {
 
   useEffect(() => {
     const fetchHistory = async () => {
-      const res = await fetch("http://localhost:3000/api/ai/history", {
+      const res = await fetch("/api/ai/history", {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
@@ -151,7 +151,7 @@ const sendMessage = async () => {
         <button
           className="clear-btn"
           onClick={async () => {
-            await fetch("http://localhost:3000/api/ai/history", {
+            await fetch("/api/ai/history", {
               method: "DELETE",
               headers: {
                 Authorization: `Bearer ${localStorage.getItem("token")}`,

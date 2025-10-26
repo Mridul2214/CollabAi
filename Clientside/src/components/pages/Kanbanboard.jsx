@@ -14,7 +14,7 @@ const KanbanBoard = () => {
 
   const fetchTasks = async () => {
     try {
-      const res = await axios.get("http://localhost:3000/api/todo", {
+      const res = await axios.get("/api/todo", {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -37,7 +37,7 @@ const KanbanBoard = () => {
 
     try {
       const res = await axios.post(
-        "http://localhost:3000/api/todo",
+        "/api/todo",
         { title: newTask, status: "todo" },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -48,7 +48,7 @@ const KanbanBoard = () => {
       // ✅ Analytics: track task creation
       try {
         await axios.post(
-          "http://localhost:3000/api/analytics",
+          "/api/analytics",
           { type: "todo_create", todoId: res.data._id },
           { headers: { Authorization: `Bearer ${token}` } }
         );
@@ -63,7 +63,7 @@ const KanbanBoard = () => {
   const moveTask = async (task, from, to) => {
     try {
       const { data } = await axios.put(
-        `http://localhost:3000/api/todo/${task._id}`,
+        `/api/todo/${task._id}`,
         { status: to },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -86,7 +86,7 @@ const KanbanBoard = () => {
 
     try {
       const { data } = await axios.put(
-        `http://localhost:3000/api/todo/${task._id}`,
+        `/api/todo/${task._id}`,
         { title: newTitle },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -100,7 +100,7 @@ const KanbanBoard = () => {
 
       // ✅ Analytics: track task edit
       await axios.post(
-        "http://localhost:3000/api/analytics",
+        "/api/analytics",
         { type: "todo_edit", todoId: data._id, newTitle: data.title },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -111,7 +111,7 @@ const KanbanBoard = () => {
 
   const deleteTask = async (task, from) => {
     try {
-      await axios.delete(`http://localhost:3000/api/todo/${task._id}`, {
+      await axios.delete(`/api/todo/${task._id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -127,7 +127,7 @@ const KanbanBoard = () => {
           tasks.todo.length + tasks.inprogress.length - (from === "done" ? 0 : 1);
 
         await axios.post(
-          "http://localhost:3000/api/analytics",
+          "/api/analytics",
           {
             todoCompleted: completedCount,
             todoPending: pendingCount,

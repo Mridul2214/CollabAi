@@ -10,7 +10,7 @@ dotenv.config();
 // 📌 Start chat or continue with AI
 export const chatWithAI = async (req, res) => {
   if (!process.env.GEMINI_API_KEY) {
-    return res.status(500).json({ error: "Server configuration error" });
+    return res.status(503).json({ error: "AI provider is not configured (missing GEMINI_API_KEY)" });
   }
 
   const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
@@ -35,15 +35,42 @@ export const chatWithAI = async (req, res) => {
       parts: [{ text: msg.text }],
     }));
 
+    // Use a single explicit model (configurable) for consistency
+    const modelId = process.env.GEMINI_MODEL || "gemini-pro"; // text model widely supported
+    const maxTokens = parseInt(process.env.GEMINI_MAX_OUTPUT_TOKENS || "1024", 10);
     const model = genAI.getGenerativeModel({
-      model: "gemini-1.5-flash",
-      generationConfig: { maxOutputTokens: 300, temperature: 0.9 },
+      model: modelId,
+      generationConfig: { maxOutputTokens: maxTokens, temperature: 0.9 },
     });
-
     const chat = model.startChat({ history: formattedHistory });
     const result = await chat.sendMessage(message);
     const response = await result.response;
-    let text = response?.text() || "⚠️ No response from AI";
+
+    // Safely extract text from response. If empty, fallback to candidates/parts.
+    let text = '';
+    try {
+      if (typeof response?.text === 'function') {
+        text = response.text();
+      }
+    } catch (_) {
+      // ignore
+    }
+    if (!text || !text.trim()) {
+      const candidates = response?.candidates || [];
+      const first = candidates[0];
+      const parts = first?.content?.parts || [];
+      const joined = parts
+        .map((p) => (typeof p?.text === 'string' ? p.text : ''))
+        .filter(Boolean)
+        .join('\n')
+        .trim();
+      text = joined || '';
+      if (!text) {
+        const finishReason = first?.finishReason || response?.promptFeedback?.blockReason;
+        const hint = finishReason ? ` (${finishReason})` : '';
+        text = `The AI could not return a response${hint}. Please try again with a shorter or simpler prompt.`;
+      }
+    }
 
     // Formatting cleanup
     text = text
@@ -73,11 +100,35 @@ export const chatWithAI = async (req, res) => {
       chatHistory: chatDoc.messages,
     });
   } catch (error) {
-    console.error("Gemini API Error:", error);
-    return res.status(500).json({
-      error: "AI service unavailable",
-      details: error.message,
-    });
+    try {
+      console.error("Gemini API Error:", error);
+      // Fallback: reply with a graceful message to avoid breaking the UI
+      const userId = req.user?._id;
+      const { message } = req.body || {};
+
+      // Ensure we have a chat doc to append to
+      let chatDoc = null;
+      if (userId) {
+        chatDoc = await AiChat.findOne({ user: userId });
+        if (!chatDoc) chatDoc = new AiChat({ user: userId, messages: [] });
+      }
+
+      const fallbackText = "The AI service is temporarily unavailable. Please try again in a moment.";
+
+      if (chatDoc) {
+        if (message) chatDoc.messages.push({ sender: "user", text: message });
+        chatDoc.messages.push({ sender: "ai", text: fallbackText });
+        await chatDoc.save();
+      }
+
+      return res.json({
+        message: fallbackText,
+        chatHistory: chatDoc ? chatDoc.messages : [{ sender: "ai", text: fallbackText }],
+      });
+    } catch (innerErr) {
+      console.error("AI fallback failed:", innerErr);
+      return res.status(502).json({ error: "AI service unavailable" });
+    }
   }
 };
 

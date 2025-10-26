@@ -22,7 +22,7 @@ export default function ChatPage() {
 
   // Refs and constants
   const messagesEndRef = useRef(null);
-  const API_BASE = "http://localhost:3000/api";
+  const API_BASE = "/api";
   const loggedInUserId = localStorage.getItem("userId");
 
   // Helper functions
@@ -89,7 +89,7 @@ export default function ChatPage() {
 
   // Initialize socket effect
   useEffect(() => {
-    socket = io("http://localhost:3000");
+    socket = io("http://localhost:3001");
 
     socket.on("message received", (newMessage) => {
       if (selectedChat && newMessage.chat === selectedChat._id) {
@@ -464,7 +464,7 @@ export default function ChatPage() {
                         if (!window.confirm("Do you want to leave this group?")) return;
                         try {
                           const token = localStorage.getItem("token");
-                          await axios.post(`${API_BASE}/chat/chat/group/leave`,
+                          await axios.post(`${API_BASE}/chat/leave-group`,
                             { chatId: selectedChat._id },
                             { headers: { Authorization: `Bearer ${token}` } }
                           );

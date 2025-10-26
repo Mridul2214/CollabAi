@@ -21,9 +21,10 @@ dotenv.config();
 connectDB();
 
 const app = express();
+const PORT = process.env.PORT || 3001;
 
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: [/^http:\/\/localhost:\d+$/],
   credentials: true,
 }));
 
@@ -58,4 +59,4 @@ app.use("/api/analytics", analyticsRoutes);
 app.use("/api/message", messageRoutes);
 
 // 4️⃣ Start the server
-server.listen(3000, () => console.log(`🚀 Server running on port 3000`));
+server.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));

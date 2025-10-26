@@ -25,7 +25,7 @@ const Profile = () => {
       }
 
       try {
-        const res = await fetch("http://localhost:3000/api/user/profile", {
+        const res = await fetch("/api/user/profile", {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -42,7 +42,7 @@ const Profile = () => {
           email: data.email,
           bio: data.bio || "",
         });
-        setPreview(data.profilePic ? `http://localhost:3000${data.profilePic}` : null);
+        setPreview(data.profilePic ? `http://localhost:3001${data.profilePic}` : null);
         setLoading(false);
       } catch (err) {
         console.error(err);
@@ -81,7 +81,7 @@ const Profile = () => {
     if (file) formData.append("profilePic", file);
 
     try {
-      const res = await fetch("http://localhost:3000/api/user/profile", {
+      const res = await fetch("/api/user/profile", {
         method: "PUT",
         headers: { Authorization: `Bearer ${token}` },
         body: formData,

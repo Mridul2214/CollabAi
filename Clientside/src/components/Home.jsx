@@ -40,11 +40,6 @@ const Home = () => {
             <Link to="/login">Sign In</Link>
           )}
         </nav>
-        {/* <Link to={isLoggedIn ? "/dashboard" : "/login"}>
-          <button className="get-started-btn">
-            {isLoggedIn ? "Go to Dashboard" : "Get Started"}
-          </button>
-        </Link> */}
       </header>
 
       {/* Hero Section */}
@@ -59,25 +54,12 @@ const Home = () => {
             <Link to={isLoggedIn ? "/dashboard" : "/login"}>
               <button className="start-trial-btn">Go to Dashboard →</button>
             </Link>
-            {/* <button className="watch-demo-btn">Watch Demo</button> */}
           </div>
           <div className="stats-container">
-            <div className="stat-item">
-              {/* <span className="stat-number">10K+</span> */}
-              {/* <span className="stat-label">Active Teams</span> */}
-            </div>
-            <div className="stat-item">
-              {/* <span className="stat-number">500K+</span> */}
-              {/* <span className="stat-label">Ideas Generated</span> */}
-            </div>
-            <div className="stat-item">
-              {/* <span className="stat-number">99.9%</span> */}
-              {/* <span className="stat-label">Uptime</span> */}
-            </div>
-            <div className="stat-item">
-              {/* <span className="stat-number">150+</span> */}
-              {/* <span className="stat-label">Countries</span> */}
-            </div>
+            <div className="stat-item"></div>
+            <div className="stat-item"></div>
+            <div className="stat-item"></div>
+            <div className="stat-item"></div>
           </div>
         </div>
       </section>

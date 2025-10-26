@@ -28,12 +28,14 @@ import Analytics from "../models/analytics.js";
  */
 export const trackActivity = async (userId, activityType, details = {}) => {
   try {
-    await Analytics.create({
+    console.log(`Tracking activity: userId=${userId}, type=${activityType}, details=`, details);
+    const activity = await Analytics.create({
       userId,
       activityType,
       details,
       timestamp: new Date(),
     });
+    console.log(`Activity tracked successfully: ${activity._id}`);
   } catch (err) {
     console.error("Failed to track activity:", err.message);
   }

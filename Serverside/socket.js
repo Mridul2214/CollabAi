@@ -54,6 +54,7 @@ export default function initSocket(server) {
           "update-members",
           rooms[roomId].members.map((u) => u.username)
         );
+
         return;
       }
 
@@ -178,7 +179,7 @@ export default function initSocket(server) {
       // Update remaining members
       io.to(roomId).emit(
         "update-members",
-        rooms[roomId].members.map(u => u.username)
+        rooms[roomId].members.map((u) => u.username)
       );
     });
 
