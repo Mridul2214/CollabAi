@@ -37,7 +37,7 @@ export const chatWithAI = async (req, res) => {
 
     // Use a single explicit model (configurable) for consistency
     const modelId = process.env.GEMINI_MODEL || "gemini-pro"; // text model widely supported
-    const maxTokens = parseInt(process.env.GEMINI_MAX_OUTPUT_TOKENS || "1024", 10);
+    const maxTokens = parseInt(process.env.GEMINI_MAX_OUTPUT_TOKENS || "2048", 10);
     const model = genAI.getGenerativeModel({
       model: modelId,
       generationConfig: { maxOutputTokens: maxTokens, temperature: 0.9 },
